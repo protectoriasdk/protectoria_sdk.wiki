@@ -40,3 +40,13 @@ String data = notificationData.get("data");`
 If "type" equals 10 then it is a "WakeUpNotification" and it's data - JSON, that contain two fields:
 `Long tenantId;
  Long sessionId;`
+
+Now you can start authorization request to SDK by two ways:
+
+1. `PsaManager.startAuthorizationActivity(Activity activity, SpaAuthorizationData authorizationData)`
+in that case you can receive result in `activity.onActivityResult()` or by _LocalBroadcastReceiver_ with
+`intent filter action = PsaConstants.ACTION_AUTHORIZATION_RESULT_EVENT`
+
+2. `PsaManager.startAuthorizationActivity(Context context, SpaAuthorizationData authorizationData)` in this case 
+you will receive result only by _LocalBroadcastReceiver_
+
