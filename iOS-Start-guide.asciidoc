@@ -24,6 +24,7 @@ If enrollment status is Success you're ready to receive notification
 ## Authorisation
 
 For authorisation you need next parameters from push notification
+
 `let pss = notification.request.content.userInfo["pss"] as? [String: Any],
  let data = pss["data"] as? [String: Any],
  let sessionId = data["sessionId"] as? NSNumber`
