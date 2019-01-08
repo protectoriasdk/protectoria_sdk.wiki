@@ -27,3 +27,16 @@ For example:
            // show error and/or try enroll again
         }`
 
+## Push notification
+In your app you should configure receiver for the Firebase Cloud Messages.
+PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario should be launched.
+
+## Authorization
+From FCM you receive push notification as a RemoteMessage object. 
+From this remoteMessage you can extract notificationData
+`Map<String, String> notificationData = remoteMessage.getData();
+String type = notificationData.get("type");
+String data = notificationData.get("data");`
+If "type" equals 10 then it is a "WakeUpNotification" and it's data - JSON, that contain two fields:
+`Long tenantId;
+ Long sessionId;`
