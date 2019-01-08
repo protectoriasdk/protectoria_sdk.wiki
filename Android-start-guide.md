@@ -29,9 +29,10 @@ For example:
 
 ## Push notification
 In your app you should configure receiver for the Firebase Cloud Messages.
+You should save Firebase instanceId for later usage - that will be your **appPNS **
 PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario should be launched.
 
-## Authorization
+## Notification Parsing
 From FCM you receive push notification as a RemoteMessage object. 
 From this remoteMessage you can extract notificationData
 `Map<String, String> notificationData = remoteMessage.getData();
@@ -40,6 +41,8 @@ String data = notificationData.get("data");`
 If "type" equals 10 then it is a "WakeUpNotification" and it's data - JSON, that contain two fields:
 `Long tenantId;
  Long sessionId;`
+
+## Authorization
 
 Now you can start authorization request to SDK by two ways:
 
@@ -50,3 +53,9 @@ in that case you can receive result in `activity.onActivityResult()` or by _Loca
 2. `PsaManager.startAuthorizationActivity(Context context, SpaAuthorizationData authorizationData)` in this case 
 you will receive result only by _LocalBroadcastReceiver_
 
+### SpaAuthorizationData:
+When you create SpaAuthorizationData you should provide:
+* Long _sessionId_ - from the push notification
+* String _appPNS_ - Firebase instanceID
+* PageTheme _pageTheme_ - can be used for the Authorization UI customization
+* PsaType _psaType_ - Use PsaType.BASE
