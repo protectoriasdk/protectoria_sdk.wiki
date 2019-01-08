@@ -10,3 +10,14 @@ In yor Application class in onCreate() call:
 psaManager.setPssAddress(PSS_SERVER endpoint);`
 
 ## Enroll procedure.
+You should perform enroll procedure in the beginning.
+
+`PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);`
+activity - your activity that will receive enrollment result onActivityResult.
+For example: 
+`if (resultCode == Activity.RESULT_OK) {
+            // you can navigate user to your app
+        } else {
+           // show error and/or try enroll again
+        }`
+
