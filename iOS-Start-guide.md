@@ -15,7 +15,7 @@ When you enable push notifications and receive device token you should register 
 PSA.updateDeviceToken(deviceToken: String!)
 ```
 
-You're ready for enrolling 
+You're ready for enrolling. 
 
 ```swift
 if PSA.isReadyForEnrollment() {
@@ -26,7 +26,13 @@ if PSA.isReadyForEnrollment() {
 ```
 
 InstallationId and pubPssBase64 should be the same on both app and server.
-If enrollment status is Success you're ready to receive notification
+If enrolment status is Success you're ready to receive notification.
+
+To check if the app is already enrolled call
+
+```swift
+PSA.isEnrolled() -> Bool
+```
 
 ## Authorisation
 
@@ -36,6 +42,12 @@ For authorisation you need next parameters from push notification
 let pss = notification.request.content.userInfo["pss"] as? [String: Any],
 let data = pss["data"] as? [String: Any],
 let sessionId = data["sessionId"] as? NSNumber
+```
+
+Check if authorisation is available.
+
+```swift 
+PSA.isReadyForAuthorization() -> Bool
 ```
 
 Almost done, after your app receive push notification and parse sessionId from it, call
