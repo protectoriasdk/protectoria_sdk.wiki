@@ -20,13 +20,13 @@ You're ready for enrolling.
 ```swift
 if PSA.isReadyForEnrollment() {
     PSA.startEnrollment(withHost: host, installationId: installationId, pubPssBase64: pubPssBase64) { status in
-        //Handle enrolment status
+        //Handle enrollment status
             }
         }
 ```
 
 InstallationId and pubPssBase64 should be the same on both app and server.
-If enrolment status is Success you're ready to receive notification.
+If enrollment status is Success you're ready to receive notification.
 
 To check if the app is already enrolled call
 
