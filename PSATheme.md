@@ -18,5 +18,5 @@ PSATheme is a class that describes style of authorization screens.
 
 You can set dictionary with next keys:
 
-![](protectoria_sdk/Screenshot 2019-01-09 at 12.45.14.png)
+![](https://github.com/protectoriasdk/protectoria_sdk/blob/master/Screenshot%202019-01-09%20at%2012.45.14.png)
 
