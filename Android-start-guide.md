@@ -29,7 +29,7 @@ You should save Firebase instanceId for later usage - that will be your **appPNS
 
 PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario would be launched.
 
-## Enroll procedure.
+## Enroll procedure
 After successfully granted permissions you should invoke enroll procedure:
 
 ```java
@@ -40,7 +40,8 @@ PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);
 For example: 
 
 ```java
-if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode == Activity.RESULT_OK) {
+if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL 
+     && resultCode == Activity.RESULT_OK) {
             // you can navigate user to your app
         } else {
            // show error and/or try enroll again
@@ -80,6 +81,18 @@ PsaManager.startAuthorizationActivity(Activity activity, SpaAuthorizationData au
 in that case you can receive result in 
 ```java
 activity.onActivityResult()
+```
+for example:
+```java
+if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_AUTHORIZATION) {
+    if (resultCode == Activity.RESULT_OK
+                || resultCode == AuthorizationActivity.RESULT_OK_CONSUMED_PUSH) {
+            yourResultListener.onPsaAuthorizationSuccess(resultCode);
+        } else {
+            yourResultListener.onPsaAuthorizationFailed(intent);
+        }
+}
+
 ```
 or by _LocalBroadcastReceiver_ with
 ```java
