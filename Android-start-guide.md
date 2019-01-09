@@ -51,7 +51,6 @@ if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL
 *  String appPns - Firebase instanceId
 *  String pubPss - should be the same on both app and server.
 *  String installationId - should be the same on both app and server.
-*  String pubSps - public part of the encryption key used by your SPS.
 *  PsaType psaType - use PsaType.BASE
 
 
