@@ -21,7 +21,7 @@ After successfully granted permissions you should invoke enroll procedure:
 activity - your activity that will receive enrollment result onActivityResult.
 For example: 
 
-`if (resultCode == Activity.RESULT_OK) {
+`if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode == Activity.RESULT_OK) {
             // you can navigate user to your app
         } else {
            // show error and/or try enroll again
@@ -29,7 +29,8 @@ For example:
 
 ## Push notification
 In your app you should configure receiver for the Firebase Cloud Messages.
-You should save Firebase instanceId for later usage - that will be your **appPNS **
+You should save Firebase instanceId for later usage - that will be your **appPNS**.
+
 PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario should be launched.
 
 ## Notification Parsing
