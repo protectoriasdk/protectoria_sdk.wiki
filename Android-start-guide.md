@@ -1,31 +1,42 @@
 ## Connect SDK to yor project
 Add sdk .aar file to the **libs** folder of you app module.
 
-In yor app module **build.gradle** in dependecies section add `implementation fileTree(dir: 'libs', include: ['*.aar'])`
+In yor app module **build.gradle** in dependecies section add 
+```java
+implementation fileTree(dir: 'libs', include: ['*.aar'])
+```
 
 ## Init PSA SDK
 In yor Application class in onCreate() call:
 
-`PsaManager psaManager = PsaManager.init(this, T extends ExceptionLogger);
-psaManager.setPssAddress(PSS_SERVER endpoint);`
+```java
+PsaManager psaManager = PsaManager.init(this, T extends ExceptionLogger);
+psaManager.setPssAddress(PSS_SERVER endpoint);
+```
 
 ## Permissions request
 At first you should request necessary permissions from the System (and ask User if it necessary)
 Collection of Required permissions you can receive by calling:
-`PsaManager.getRequiredPermissions()`
+```java
+PsaManager.getRequiredPermissions()
+```
 
 ## Enroll procedure.
 After successfully granted permissions you should invoke enroll procedure:
 
-`PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);`
+```java
+PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);
+```
 activity - your activity that will receive enrollment result onActivityResult.
 For example: 
 
-`if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode == Activity.RESULT_OK) {
+```java
+if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode == Activity.RESULT_OK) {
             // you can navigate user to your app
         } else {
            // show error and/or try enroll again
-        }`
+        }
+```
 
 ## Push notification
 In your app you should configure receiver for the Firebase Cloud Messages.
@@ -36,22 +47,39 @@ PSS (it must be properly configured to send push notifications) will send push n
 ## Notification Parsing
 From FCM you receive push notification as a RemoteMessage object. 
 From this remoteMessage you can extract notificationData
-`Map<String, String> notificationData = remoteMessage.getData();
+```java
+Map<String, String> notificationData = remoteMessage.getData();
 String type = notificationData.get("type");
-String data = notificationData.get("data");`
+String data = notificationData.get("data");
+```
 If "type" equals 10 then it is a "WakeUpNotification" and it's data - JSON, that contain two fields:
-`Long tenantId;
- Long sessionId;`
+```java
+Long tenantId;
+Long sessionId;
+```
 
 ## Authorization
 
 Now you can start authorization request to SDK by two ways:
 
-1. `PsaManager.startAuthorizationActivity(Activity activity, SpaAuthorizationData authorizationData)`
-in that case you can receive result in `activity.onActivityResult()` or by _LocalBroadcastReceiver_ with
-`intent filter action = PsaConstants.ACTION_AUTHORIZATION_RESULT_EVENT`
+1. 
+```java
+PsaManager.startAuthorizationActivity(Activity activity, SpaAuthorizationData authorizationData)
+```
+in that case you can receive result in 
+```java
+activity.onActivityResult()
+```
+or by _LocalBroadcastReceiver_ with
+```java
+intent filter action = PsaConstants.ACTION_AUTHORIZATION_RESULT_EVENT
+```
 
-2. `PsaManager.startAuthorizationActivity(Context context, SpaAuthorizationData authorizationData)` in this case 
+2. 
+```java
+PsaManager.startAuthorizationActivity(Context context, SpaAuthorizationData authorizationData)
+```
+ in this case 
 you will receive result only by _LocalBroadcastReceiver_
 
 ### SpaAuthorizationData:
