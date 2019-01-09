@@ -16,7 +16,7 @@ psaManager.setPssAddress(PSS_SERVER endpoint);
 ```
 
 ## Permissions request
-At first you should request necessary permissions from the System (and ask User if it is necessary)
+At first you should request required permissions from the System (and ask User if it is necessary)
 
 You can receive collection of Required permissions by calling:
 ```java
@@ -29,7 +29,7 @@ After successfully granted permissions you should invoke enroll procedure:
 ```java
 PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);
 ```
-activity - your activity that will receive enrollment result onActivityResult.
+**activity** - your activity that will receive enrollment result onActivityResult.
 
 For example: 
 
@@ -40,6 +40,12 @@ if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode =
            // show error and/or try enroll again
         }
 ```
+**SpaEnrollData** contains:
+*  String appPns - Firebase instanceId
+*  String pubPss - should be the same on both app and server.
+*  String installationId - should be the same on both app and server.
+*  String pubSps - public part of the encryption key used by your SPS.
+*  PsaType psaType - use PsaType.BASE
 
 ## Push notification
 In your app you should configure receiver for the Firebase Cloud Messages.
