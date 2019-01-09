@@ -14,6 +14,7 @@ In your Application class in onCreate() call:
 PsaManager psaManager = PsaManager.init(this, T extends ExceptionLogger);
 psaManager.setPssAddress(PSS_SERVER endpoint);
 ```
+You can implement your ExceptionLogger, and PSA will used it for logging exceptions
 
 ## Permissions request
 At first you should request required permissions from the System (and ask User if it is necessary)
@@ -40,19 +41,20 @@ PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);
 For example: 
 
 ```java
-if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL 
-     && resultCode == Activity.RESULT_OK) {
-            // you can navigate user to your app
-        } else {
-           // show error and/or try enroll again
-        }
+if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL
+                && resultCode == Activity.RESULT_OK) {
+    // you can navigate user to your app
+} else {
+    // show error and/or try enroll again
+}
 ```
 **SpaEnrollData** contains:
 *  String appPns - Firebase instanceId
 *  String pubPss - should be the same on both app and server.
 *  String installationId - should be the same on both app and server.
-*  PsaType psaType - use PsaType.BASE
+*  PsaType psaType - use PsaType.OKAY
 
+**pubPss** and **installationId** - You can request this parameters from the Protectoria Secure Server administrator
 
 ## Push notification Parsing
 From FCM you receive push notification as a RemoteMessage object. 
@@ -86,10 +88,10 @@ for example:
 if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_AUTHORIZATION) {
     if (resultCode == Activity.RESULT_OK
                 || resultCode == AuthorizationActivity.RESULT_OK_CONSUMED_PUSH) {
-            yourResultListener.onPsaAuthorizationSuccess(resultCode);
-        } else {
-            yourResultListener.onPsaAuthorizationFailed(intent);
-        }
+        yourResultListener.onPsaAuthorizationSuccess(resultCode);
+    } else {
+        yourResultListener.onPsaAuthorizationFailed(intent);
+    }
 }
 
 ```
@@ -110,4 +112,4 @@ When you create SpaAuthorizationData you should provide:
 * Long _sessionId_ - from the push notification
 * String _appPNS_ - Firebase instanceID
 * PageTheme _pageTheme_ - can be used for the Authorization UI customization
-* PsaType _psaType_ - Use PsaType.BASE
+* PsaType _psaType_ - Use PsaType.OKAY
