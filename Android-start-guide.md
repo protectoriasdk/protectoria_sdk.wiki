@@ -2,13 +2,13 @@
 
 Add sdk .aar file to the **libs** folder of you app module.
 
-In yor app module **build.gradle** in dependecies section add 
+In your app module **build.gradle** in dependecies section add 
 ```java
 implementation fileTree(dir: 'libs', include: ['*.aar'])
 ```
 
 ## Init PSA SDK
-In yor Application class in onCreate() call:
+In your Application class in onCreate() call:
 
 ```java
 PsaManager psaManager = PsaManager.init(this, T extends ExceptionLogger);
@@ -16,9 +16,9 @@ psaManager.setPssAddress(PSS_SERVER endpoint);
 ```
 
 ## Permissions request
-At first you should request necessary permissions from the System (and ask User if it necessary)
+At first you should request necessary permissions from the System (and ask User if it is necessary)
 
-Collection of Required permissions you can receive by calling:
+You can receive collection of Required permissions by calling:
 ```java
 PsaManager.getRequiredPermissions()
 ```
@@ -46,7 +46,7 @@ In your app you should configure receiver for the Firebase Cloud Messages.
 
 You should save Firebase instanceId for later usage - that will be your **appPNS**.
 
-PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario should be launched.
+PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario would be launched.
 
 ## Notification Parsing
 From FCM you receive push notification as a RemoteMessage object. 
