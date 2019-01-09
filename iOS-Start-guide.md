@@ -34,9 +34,9 @@ To check if the app is already enrolled call
 PSA.isEnrolled() -> Bool
 ```
 
-## Authorisation
+## Authorization
 
-For authorisation you need next parameters from push notification
+For authorization you need next parameters from push notification
 
 ```swift
 let pss = notification.request.content.userInfo["pss"] as? [String: Any],
@@ -44,7 +44,7 @@ let data = pss["data"] as? [String: Any],
 let sessionId = data["sessionId"] as? NSNumber
 ```
 
-Check if authorisation is available.
+Check if authorization is available.
 
 ```swift 
 PSA.isReadyForAuthorization() -> Bool
