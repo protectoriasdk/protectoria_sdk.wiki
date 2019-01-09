@@ -22,6 +22,12 @@ You can receive collection of Required permissions by calling:
 ```java
 PsaManager.getRequiredPermissions()
 ```
+## Push notification
+In your app you should configure receiver for the Firebase Cloud Messages.
+
+You should save Firebase instanceId for later usage - that will be your **appPNS**.
+
+PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario would be launched.
 
 ## Enroll procedure.
 After successfully granted permissions you should invoke enroll procedure:
@@ -47,14 +53,8 @@ if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode =
 *  String pubSps - public part of the encryption key used by your SPS.
 *  PsaType psaType - use PsaType.BASE
 
-## Push notification
-In your app you should configure receiver for the Firebase Cloud Messages.
 
-You should save Firebase instanceId for later usage - that will be your **appPNS**.
-
-PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario would be launched.
-
-## Notification Parsing
+## Push notification Parsing
 From FCM you receive push notification as a RemoteMessage object. 
 
 From this remoteMessage you can extract notificationData
