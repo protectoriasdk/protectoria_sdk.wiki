@@ -1,4 +1,5 @@
 ## Connect SDK to yor project
+
 Add sdk .aar file to the **libs** folder of you app module.
 
 In yor app module **build.gradle** in dependecies section add 
@@ -16,6 +17,7 @@ psaManager.setPssAddress(PSS_SERVER endpoint);
 
 ## Permissions request
 At first you should request necessary permissions from the System (and ask User if it necessary)
+
 Collection of Required permissions you can receive by calling:
 ```java
 PsaManager.getRequiredPermissions()
@@ -28,6 +30,7 @@ After successfully granted permissions you should invoke enroll procedure:
 PsaManager.startEnrollmentActivity(activity Activity, data SpaEnrollData);
 ```
 activity - your activity that will receive enrollment result onActivityResult.
+
 For example: 
 
 ```java
@@ -40,12 +43,14 @@ if (requestCode == PsaConstants.ACTIVITY_REQUEST_CODE_PSA_ENROLL && resultCode =
 
 ## Push notification
 In your app you should configure receiver for the Firebase Cloud Messages.
+
 You should save Firebase instanceId for later usage - that will be your **appPNS**.
 
 PSS (it must be properly configured to send push notifications) will send push notification to your app, when User authorization scenario should be launched.
 
 ## Notification Parsing
 From FCM you receive push notification as a RemoteMessage object. 
+
 From this remoteMessage you can extract notificationData
 ```java
 Map<String, String> notificationData = remoteMessage.getData();
