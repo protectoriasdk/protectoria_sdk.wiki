@@ -21,11 +21,15 @@ You're ready for enrolling.
 if PSA.isReadyForEnrollment() {
     PSA.startEnrollment(withHost: host, installationId: installationId, pubPssBase64: pubPssBase64) { status in
         //Handle enrollment status
-            }
-        }
+    }
+}
 ```
 
 InstallationId and pubPssBase64 should be the same on both app and server.
+You can request this parameters from Protectoria Secure Server.
+
+InstallationId used for identifier application, pubPssBase64 is a key for encryption request headers.
+
 If enrollment status is Success you're ready to receive notification.
 
 To check if the app is already enrolled call
@@ -36,7 +40,7 @@ PSA.isEnrolled() -> Bool
 
 ## Authorization
 
-For authorization you need next parameters from push notification
+For authorization you need next parameter from push notification
 
 ```swift
 let pss = notification.request.content.userInfo["pss"] as? [String: Any],
@@ -54,6 +58,8 @@ Almost done, after your app receive push notification and parse sessionId from i
 
 ```swift
 PSA.startAuthorization(with: PSATheme?, sessionId:NSNumber?) { isCancelled, status in
-           //Handle authorisation result
-        }
+    //Handle authorisation result
+}
 ```
+
+PSATheme describes colors and fonts on authorization screen.
