@@ -6,10 +6,10 @@
 # Usage
 ## Note
 To use PSA SDK you should enable push notifications for your app.
-In this example we will use test endpoint, that will send push notifications after click on button.
+In this example we will use test endpoint, that will send push notifications after click on the button.
 
 ## Enroll
-When you enable push notifications and receive device token you should register it in sdk
+When you enable push notifications and receive device token you should register it in SDK
  
 ```swift
 PSA.updateDeviceToken(deviceToken: String!)
