@@ -5,6 +5,7 @@
 
 # Usage
 ## Note
+SDK working only on a real device.
 To use PSA SDK you should enable push notifications for your app.
 In this example we will use test endpoint, that will send push notifications after click on the button.
 
