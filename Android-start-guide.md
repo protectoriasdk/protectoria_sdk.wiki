@@ -74,7 +74,7 @@ Long sessionId;
 
 Now you can start authorization request to SDK by two ways:
 
-1. 
+1. With Activity
 ```java
 PsaManager.startAuthorizationActivity(Activity activity, SpaAuthorizationData authorizationData)
 ```
@@ -99,7 +99,7 @@ or by _LocalBroadcastReceiver_ with
 intent filter action = PsaConstants.ACTION_AUTHORIZATION_RESULT_EVENT
 ```
 
-2. 
+2. With Context
 ```java
 PsaManager.startAuthorizationActivity(Context context, SpaAuthorizationData authorizationData)
 ```
