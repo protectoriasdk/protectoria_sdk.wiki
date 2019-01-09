@@ -111,5 +111,5 @@ you will receive result only by _LocalBroadcastReceiver_
 When you create SpaAuthorizationData you should provide:
 * Long _sessionId_ - from the push notification
 * String _appPNS_ - Firebase instanceID
-* PageTheme _pageTheme_ - can be used for the Authorization UI customization
+* PageTheme _pageTheme_ - can be used for the Authorization UI customization [Documentation](https://github.com/protectoriasdk/protectoria_sdk/wiki/PSATheme)
 * PsaType _psaType_ - Use PsaType.OKAY
