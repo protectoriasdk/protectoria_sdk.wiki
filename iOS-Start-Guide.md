@@ -27,12 +27,13 @@ if PSA.isReadyForEnrollment() {
 }
 ```
 
-InstallationId and pubPssBase64 should be the same on both app and server.
+**installationId** and **pubPssBase64** should be the same on both app and server.
 You can request these parameters from Protectoria Secure Server.
 
-InstallationId is used for identifier application. 
+**installationId** is used for identifier application. 
 
-pubPssBase64 is a key for encryption request headers.
+**pubPssBase64** is a key for encryption request headers.
+
 
 If enrollment was successful, then you’re ready to receive notifications.
 
@@ -66,4 +67,4 @@ PSA.startAuthorization(with: PSATheme?, sessionId:NSNumber?) { isCancelled, stat
 }
 ```
 
-[PSATheme](https://github.com/protectoriasdk/protectoria_sdk/wiki/PSATheme) describes colors and fonts on authorization screen.
+**[PSATheme](https://github.com/protectoriasdk/protectoria_sdk/wiki/PSATheme)** describes colors and fonts on authorization screen.
